@@ -2,19 +2,20 @@
 
 **Give your coding agent one repository link to set up a video production workspace.**
 
-Musafir Studio installs 11 production skills for OpenCode and Codex, from planning a shot list to checking the final MP4. It also downloads four source libraries at pinned Git revisions. You can start with a blank project and supply a brand kit only when a film calls for one.
+Musafir Studio installs 11 video production skills for AI coding agents, from planning a shot list to checking the final MP4. It also downloads four source libraries at pinned Git revisions. You can start with a blank project and supply a brand kit only when a film calls for one.
 
-[Quick start](#quick-start) · [Installation guide](#agent-installation) · [Skill catalog](#skill-catalog) · [First video](#make-your-first-video) · [Troubleshooting](#troubleshooting) · [Source credits](SOURCES.md)
+[Quick start](#quick-start) · [Choose your agent](#choose-your-agent) · [Terminal install](#agent-installation) · [Claude Code](#claude-code) · [Browser apps](#claude-and-chatgpt-in-a-browser) · [Skill catalog](#skill-catalog) · [First video](#make-your-first-video) · [Troubleshooting](#troubleshooting) · [Source credits](SOURCES.md)
 
 ## Quick start
 
-Open the **project where you want to create videos** in OpenCode or Codex. Choose a mode that can write files and run commands. Send your agent the following message.
+Open the **project where you want to create videos** in your coding agent. Choose a mode that can write files and run commands, then send the message below. For [Claude Code](#claude-code), use its dedicated prompt to enable slash commands. For [Claude or ChatGPT in a browser](#claude-and-chatgpt-in-a-browser), start with the upload guide.
 
 ```text
 Install Musafir Studio from https://github.com/IbrahimAlobaid/musafir-studio in the current project.
 Follow the Agent installation section of its README. Install all 11 skills,
 download the four pinned source libraries, run the verification command,
-and report any missing tools. Preserve my existing skills and project files.
+and report any missing tools. Follow the "Choose your agent" section for
+this app. Preserve my existing skills and project files.
 ```
 
 If the repository link is already attached to your message, simply say **“Install and verify Musafir Studio from this repository in my current project.”**
@@ -22,6 +23,136 @@ If the repository link is already attached to your message, simply say **“Inst
 The agent needs **Python 3.10 or newer**, **Git**, write access to the project, and HTTPS access to GitHub. The installer uses the Python standard library. You do not need to copy individual skills, configure an API key for the installer, or install a package manager.
 
 > **What gets installed?** The default command installs the setup skill, 11 production skills, their bundled helpers, and four source libraries. Rendering applications and third-party runtime packages are separate. See [Rendering requirements](#rendering-requirements) before starting a production job.
+
+## Choose your agent
+
+Install once in the folder where you work on videos. If several agents open that folder, they can share the same guides and source libraries. Each tool name links to its skill documentation. If your tool is missing, try the [interactive installer or file-based workflow](#any-other-agent).
+
+| Where you work | How to install | How to confirm the agent can use it |
+| --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | Use the [Claude Code instructions](#claude-code) for project slash commands. | Start a fresh session and type `/creative-director`. |
+| [OpenCode](https://opencode.ai/docs/skills/) | Send the [quick start prompt](#quick-start) in Build mode. The default project folder is supported. | Ask the agent to load `creative-director` with its skill tool and summarize the first step. |
+| [OpenAI Codex](https://developers.openai.com/codex/skills/) | Open the destination project and send the quick start prompt. | In the CLI or IDE, open `/skills` or type `$creative-director`. |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | Run the [terminal commands](#2-download-and-install) from the project root. | Run `gemini skills list` in a terminal, or `/skills reload` in an open session. |
+| [Cursor](https://cursor.com/docs/context/skills) | Use the quick start prompt in Agent mode. | Reopen the project and ask the agent to load `creative-director`. |
+| [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) | Use the terminal commands in the repository. | Start a new session in that repository and ask Copilot to use `creative-director`. |
+| [VS Code with GitHub Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | Install in the integrated terminal. If discovery fails, use [the project folder method](#other-project-skill-folders) with `.github/skills/`. | In Chat, type `/` and look for `creative-director`. For the Claude or Codex integration, follow that agent's row. |
+| [Google Antigravity](https://antigravity.google/docs/skills/), [Windsurf / Devin Local](https://docs.windsurf.com/windsurf/cascade/skills), [Zed](https://zed.dev/docs/ai/skills) | Open the folder locally and use the quick start prompt. Each supports `.agents/skills/`. | Reopen the workspace and try the [discovery check](#check-skill-discovery). |
+| [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/), [Kilo Code](https://kilo.ai/docs/customize/skills), [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md), [Kiro CLI 3.7.1+](https://kiro.dev/docs/skills/) | Run the terminal commands once. These CLIs can discover `.agents/skills/`. | Start the CLI in the same folder and try the discovery check. |
+| [OpenClaw](https://docs.openclaw.ai/tools/skills), [Augment](https://docs.augmentcode.com/cli/skills) | Run the terminal commands in the agent's actual workspace. | Check that the agent can read `.agents/skills/creative-director/SKILL.md` there. |
+| [Cline](https://docs.cline.bot/customization/skills), [Kiro IDE](https://kiro.dev/docs/skills/), [Factory Droid](https://docs.factory.ai/cli/configuration/skills) | Use [the project folder method](#other-project-skill-folders) with `.cline/skills/`, `.kiro/skills/` or `.factory/skills/`, respectively. | Start a new session and try the discovery check. |
+| [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) or [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) in a browser | [Upload an individual skill](#claude-and-chatgpt-in-a-browser) if uploads are available. | Enable the skill and ask for a shot list in a new chat. |
+| Any other agent | Try the [interactive installer or file-based workflow](#any-other-agent). | Ask it to open the guide and report the path it read. |
+
+**Remote sessions.** Run the installer in the environment where the agent works. A cloud workspace, container or SSH session may have its own filesystem and network policy. If the session is temporary, keep the project in persistent storage or repeat setup in the next workspace.
+
+### Claude Code
+
+If you selected a model such as Claude 3 inside another editor, follow that editor's instructions. The application determines where skills live. For Claude Code, open the video project and paste this single prompt.
+
+```text
+Install Musafir Studio from https://github.com/IbrahimAlobaid/musafir-studio
+in this project using the three commands in README > Agent installation.
+Verify the 11 production skills and all four sources. Then make the setup
+skill and the 11 skills named in catalog.json available to Claude Code.
+Copy only their complete, verified folders from .agents/skills/ into
+.claude/skills/ in this project. Skip existing destinations, report conflicts,
+and leave unrelated skills and global settings untouched.
+Confirm that .claude/skills/creative-director/SKILL.md exists.
+```
+
+For manual setup, run the [terminal commands](#2-download-and-install), then follow [the project folder method](#other-project-skill-folders) with `.claude/skills/`. In a new Claude Code session, try the following.
+
+```text
+/creative-director Plan a silent 20-second reel about solar eclipses. Return a timed shot list.
+```
+
+<details>
+<summary>Alternative for Claude Code with Node.js and npx</summary>
+
+The [Skills CLI](https://github.com/vercel-labs/skills) can install the **setup skill alone** in a fresh project. Run the following commands from that project. Review the package prompt and choose project scope if prompted.
+
+```sh
+npx skills@1.11.0 add IbrahimAlobaid/musafir-studio --skill musafir-studio -a claude-code --copy
+python ".claude/skills/musafir-studio/scripts/install.py" --project .
+python ".claude/skills/musafir-studio/scripts/install.py" --project . --check
+```
+
+The first command places `musafir-studio` in `.claude/skills/` and may create `skills-lock.json`. The Python installer adds the 11 production skills to `.agents/skills/` and fetches the four sources. To expose the production skills as slash commands, copy those 11 folders into `.claude/skills/` using the method below. Skip this alternative if you already installed the collection.
+
+</details>
+
+### Other project skill folders
+
+Use this method when your agent requires a different project directory. The destination is relative to the video project root.
+
+1. Complete the [standard installation](#agent-installation) and check its output. Resolve any reported conflicts first.
+2. Create the project skill directory listed in the table. In your file manager, show hidden folders if necessary.
+3. From `.agents/skills/`, copy only `musafir-studio/` and the [11 production skill folders](#skill-catalog) that the installer verified. Keep each folder intact, including its scripts and supporting files. Skip existing names and compare them before making changes.
+4. Check the layout. For Cline, for example, the file should be `.cline/skills/creative-director/SKILL.md`. Keep the shared libraries in `.musafir-studio/sources/`.
+5. Restart the agent in that project. After an update, compare any separate copies again. The installer's `--check` checks the first matching installation of each skill, so it cannot confirm that a second copy is current.
+
+### Check skill discovery
+
+After installation, send this short test without giving the agent a file path.
+
+```text
+Load the creative-director skill. Tell me which skill you loaded, then plan
+three shots for a silent 15-second film about rainfall. Do not render anything.
+```
+
+If the agent cannot find the skill, check its skill list and project folder. You can also [read the guide directly](#any-other-agent). A successful installer check confirms the files on disk. The agent's skill list confirms discovery.
+
+### Claude and ChatGPT in a browser
+
+If your account allows custom skills, you can upload a production skill for planning work. An upload affects that app's workspace. To install the full collection on your computer, use [the terminal instructions](#agent-installation). For the ZIP commands below, use Python 3.10+ and substitute `python3` or `py -3` for `python` if needed.
+
+1. [Download the repository ZIP](https://github.com/IbrahimAlobaid/musafir-studio/archive/refs/heads/main.zip), extract it, and open a terminal in the extracted folder containing `README.md`.
+2. Run these commands to build a standalone ZIP for the creative director. They work without Git or access to the four external libraries.
+
+```sh
+python skills/musafir-studio/scripts/install.py --project . --offline
+python -m zipfile -c creative-director.zip .agents/skills/creative-director
+python -m zipfile -l creative-director.zip
+```
+
+3. Confirm that the archive contains `creative-director/SKILL.md` and `creative-director/brief.json`. Upload `creative-director.zip`. The full repository ZIP has a different layout.
+4. Choose the upload option available in your app.
+   - **[Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)** — Open **Plugins → Add → Upload plugin**. In the older layout, use **Customize → Skills → + → Create skill → Upload a skill**. Enable file creation and code execution if required.
+   - **[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)** — Open **Skills → Add → Upload from your computer**. Review the upload status and enable the skill if prompted.
+5. Start a new chat and ask for a shot list. To package another skill, replace `creative-director` in both ZIP commands with its name from the catalog. Uploading one skill leaves its sibling skills, external libraries and local renderers separate.
+
+If uploads are unavailable, attach the [creative director guide](skills/musafir-studio/payload/creative-director/guide.md) and [brief template](skills/musafir-studio/payload/creative-director/brief.json) to a chat that accepts files. Ask the assistant to use them for that conversation.
+
+### Any other agent
+
+**Interactive setup with Node.js.** If you want to select your agent from the [Skills CLI](https://skills.sh/docs/cli), run this in a fresh project.
+
+```sh
+npx skills@1.11.0 add IbrahimAlobaid/musafir-studio --skill musafir-studio
+```
+
+Select your agent and project scope when prompted. This installs the setup skill alone. Check the installation path in the output, reopen the agent, and send this request.
+
+```text
+Use the installed musafir-studio skill to install the 11 production skills
+and four source libraries in this project. Run the verification step.
+Tell me which project folder this agent uses for skill discovery.
+```
+
+If your agent uses a separate folder, follow [the project folder method](#other-project-skill-folders). If the CLI does not offer your agent, use the standard terminal installation below.
+
+**File-based workflow.** Any agent that can read the project can follow the Markdown guides.
+
+If the agent has file access but cannot run commands, run the [terminal commands](#2-download-and-install) yourself. Then send this prompt. It also works in editors without automatic skill discovery.
+
+```text
+Read .agents/skills/creative-director/SKILL.md and its brief.json in this project.
+Follow that guide for my video. Load other guides from .agents/skills/<name>/SKILL.md
+only when the brief needs them. Tell me if any required file or tool is unavailable.
+```
+
+If the agent cannot access the project, use the [browser workflow](#claude-and-chatgpt-in-a-browser).
 
 ## Agent installation
 
@@ -71,6 +202,8 @@ If the agent was running during setup, reopen the project or start a fresh sessi
 ## Other installation methods
 
 ### Install from an existing checkout
+
+[Download the repository ZIP](https://github.com/IbrahimAlobaid/musafir-studio/archive/refs/heads/main.zip) if you prefer to skip the initial clone. Extract the archive before running Python. A full installation still uses Git for the four source libraries. For the bundled skills only, use [offline mode](#work-offline).
 
 From the root of a cloned or extracted copy of this repository, point the installer at an existing project directory.
 
@@ -237,7 +370,8 @@ Use either `--dry-run` or `--check` in a single invocation. The installer recogn
 | Git reports that the installer folder already exists | Confirm the checkout with `git -C .musafir-studio/installer remote get-url origin`. Reuse the intended checkout and skip the clone. |
 | The first download stops | Check GitHub connectivity, available disk space and the reported source name. Rerun the installer to reuse successful downloads. |
 | Skills appear in the wrong folder | Check the working directory. Pass the intended project as an absolute path with `--project`. |
-| The agent cannot find a skill | Check for `.agents/skills/creative-director/SKILL.md` or an existing project-specific version. Reopen the same project and refresh the session. |
+| The agent cannot find a skill | Check [your agent's project folder](#choose-your-agent), reopen the project and run the [discovery check](#check-skill-discovery). |
+| Only `musafir-studio` appears after an import | Run the setup skill's Python installer to unpack the 11 guides. For [Claude Code](#claude-code), also copy the verified production folders into `.claude/skills/`. |
 | A skill is marked `preserved` | Compare it with the corresponding file in [the bundled guides](skills/musafir-studio/payload). Back up edits before deciding whether to replace it. |
 | A source has a different commit or local edits | Keep the existing work. Compare it with the pinned revision in the catalog and test a clean installation in a separate project. |
 | Installation passes but rendering fails | Check the executable and packages for that particular task in the same environment the agent uses. |
