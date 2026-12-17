@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "skills": [
+    "creative-director",
+    "lemo-opuscar",
+    "video-shotcraft",
+    "manim-animation",
+    "blender-3d",
+    "audio-sync",
+    "personal-brand-motion",
+    "video-post-production",
+    "visual-quality-assurance",
+    "physics-animation",
+    "pixelfx"
+  ],
+  "sources": {
+    "lemo-opuscar": {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "entry": "plugin/skills/lemo-opuscar/SKILL.md",
+      "sha256": "17c2f1c2a337becf28ec1e23eec46b42a6f0ffa2691b40d8b97b35d043b79f65"
+    },
+    "pixelfx": {
+      "repo": "patch-gg/pixelfx",
+      "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+      "entry": "skills/pixelfx/SKILL.md",
+      "sha256": "b8210917cf4218fbc7d64a07ec4eed4b7888981df3a0224a4681f3547e0f09c5"
+    },
+    "video-shotcraft": {
+      "repo": "Vincentwei1021/video-shotcraft",
+      "commit": "16e66b021d9d33096c06a45afcfe5615e581dc72",
+      "entry": "SKILL.md",
+      "sha256": "22be36b6b58a2a9c7af041179b5fa1af4aa89e89e255a9683cc2f5b7ed966dba"
+    },
+    "mcp-for-blender": {
+      "repo": "ahujasid/mcp-for-blender",
+      "commit": "4cae3ff6fd797c89a04a954a27f837d7dbcebc78",
+      "entry": "README.md",
+      "sha256": "789b06ae72684f4975a8a658d8360426ae8eca0b127644f7818b01e7f9ddd0b5"
+    }
+  }
+}
