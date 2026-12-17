@@ -96,12 +96,12 @@ def git(where, *args):
 
 
 def verify_source(path, spec):
-    if not (path / ".git").is_dir() or is_link(path / ".git"):
+    if is_link(path) or not (path / ".git").is_dir() or is_link(path / ".git"):
         raise ValueError("Expected a local Git checkout")
     if git(path, "rev-parse", "HEAD") != spec["commit"]:
         raise ValueError("Unexpected commit")
     entry = path / spec["entry"]
-    if not entry.resolve().is_relative_to(path) or is_link(entry):
+    if not entry.resolve().is_relative_to(path.resolve()) or is_link(entry):
         raise ValueError("Unsafe entry path")
     if hashlib.sha256(entry.read_bytes()).hexdigest() != spec["sha256"]:
         raise ValueError("Entry digest mismatch")

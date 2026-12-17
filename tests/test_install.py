@@ -150,6 +150,12 @@ class InstallTest(unittest.TestCase):
             sha256=hashlib.sha256(doc.read_bytes()).hexdigest(),
         )
         install.verify_source(folder, spec)
+        # A checkout may have a different spelling from its resolved path on Windows.
+        install.verify_source(folder / ".." / folder.name, spec)
+        outside = self.base / "outside.md"
+        outside.write_bytes(doc.read_bytes())
+        with self.assertRaisesRegex(ValueError, "Unsafe entry path"):
+            install.verify_source(folder, dict(spec, entry="../outside.md"))
         with self.assertRaises(ValueError):
             install.verify_source(folder, dict(spec, commit="0" * 40))
         doc.write_bytes(b"changed")
