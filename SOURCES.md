@@ -1,6 +1,6 @@
 # Source map
 
-[The catalog](skills/montag-skills/catalog.json) records immutable revisions and SHA-256 digests. The installer fetches these repositories directly from their owners. Their source files, demos and media are excluded from this distribution.
+[The catalog](skills/musafir-studio/catalog.json) records immutable revisions and SHA-256 digests. The installer fetches these repositories directly from their owners. Their source files, demos and media are excluded from this distribution.
 
 | Library | Verified entry | Upstream terms |
 | --- | --- | --- |

@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "skills/montag-skills"
+SOURCE = ROOT / "skills/musafir-studio"
 NAMES = set(json.loads((SOURCE / "catalog.json").read_text(encoding="utf8"))["skills"])
 ENTRY = SOURCE / "scripts/install.py"
 
@@ -46,17 +46,17 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(list(self.base.iterdir()), [])
         self.cli("--offline")
         self.assertEqual(
-            {p.name for p in self.skills.iterdir()}, NAMES | {"montag-skills"}
+            {p.name for p in self.skills.iterdir()}, NAMES | {"musafir-studio"}
         )
         self.assertEqual(len(list(self.base.rglob("SKILL.md"))), 12)
         for name in NAMES:
             text = (self.skills / name / "SKILL.md").read_text(encoding="utf8")
             self.assertIn("name: " + name + "\n", text)
-        self.assertFalse((self.base / ".montag").exists())
+        self.assertFalse((self.base / ".musafir-studio").exists())
 
     def test_idempotent_and_missing_repair(self):
         self.cli("--offline")
-        entry = self.skills / "montag-skills/scripts/install.py"
+        entry = self.skills / "musafir-studio/scripts/install.py"
         before = {p: p.stat().st_mtime_ns for p in self.base.rglob("*") if p.is_file()}
         self.cli("--offline", entry=entry)
         self.assertEqual(before, {p: p.stat().st_mtime_ns for p in before})
@@ -92,7 +92,7 @@ class InstallTest(unittest.TestCase):
         self.cli("--offline", code=1)
         self.assertEqual(list(p.iterdir()), [])
         self.cli("--check", code=1)
-        self.assertFalse((self.base / ".montag").exists())
+        self.assertFalse((self.base / ".musafir-studio").exists())
 
     def test_no_duplicate_native_skill(self):
         old = self.base / ".opencode/skills/pixelfx"

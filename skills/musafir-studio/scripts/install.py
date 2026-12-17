@@ -1,4 +1,4 @@
-"""Install the Montag video skills in one project. Python 3.10+, standard library."""
+"""Install the Musafir Studio video skills in one project. Python 3.10+, standard library."""
 
 from __future__ import annotations
 
@@ -139,7 +139,7 @@ def fetch_source(parent, name, check=False):
 
 
 def files_for(name):
-    if name == "montag-skills":
+    if name == "musafir-studio":
         items = [
             HERE / item
             for item in (
@@ -185,7 +185,7 @@ def add_skill(root, dest, name, mode):
         candidate = root / area / name
         if not os.path.lexists(candidate):
             continue
-        if candidate.resolve() == HERE and name == "montag-skills":
+        if candidate.resolve() == HERE and name == "musafir-studio":
             return "verified"
         entry = candidate / "SKILL.md"
         if not entry.is_file():
@@ -246,9 +246,9 @@ def main():
     check_bundle()
     action = "check" if args.check else "dry-run" if args.dry_run else "install"
     dest = safe_dir(root, ".agents/skills", action == "install")
-    print(f"Montag Skills {META['version']} | {root} | {action}", flush=True)
+    print(f"Musafir Studio {META['version']} | {root} | {action}", flush=True)
     failures, custom = [], []
-    for name in ["montag-skills", *SKILLS]:
+    for name in ["musafir-studio", *SKILLS]:
         try:
             status = add_skill(root, dest, name, action)
             if status.startswith("preserved"):
@@ -263,7 +263,7 @@ def main():
         for name, spec in SOURCES.items():
             print(f"  verify or fetch {spec['repo']} @ {spec['commit']}")
     else:
-        parent = safe_dir(root, ".montag/sources", not args.check)
+        parent = safe_dir(root, ".musafir-studio/sources", not args.check)
         ignore = parent.parent / ".gitignore"
         if not args.check and not os.path.lexists(ignore):
             with ignore.open("x", encoding="utf-8") as f:
@@ -293,7 +293,7 @@ def main():
     print(
         "Dry run complete."
         if args.dry_run
-        else "OK | 11 production skills + montag-skills"
+        else "OK | 11 production skills + musafir-studio"
     )
     return 0
 
@@ -302,4 +302,4 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except (OSError, ValueError, KeyError) as exc:
-        sys.exit(f"Montag Skills: {exc}")
+        sys.exit(f"Musafir Studio: {exc}")

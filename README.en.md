@@ -1,4 +1,4 @@
-# Montag Skills
+# Musafir Studio
 
 The [English README](README.md) is the main guide for this project.
 

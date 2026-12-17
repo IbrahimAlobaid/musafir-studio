@@ -1,9 +1,9 @@
 ---
-name: montag-skills
-description: "Install or verify the eleven project-local video and animation skills plus their pinned source libraries. ثبّت حزمة مهارات المونتاج أو افحصها داخل المشروع. Use for setup, not routine video editing."
+name: musafir-studio
+description: "Install or verify Musafir Studio and its eleven project-local video and animation skills plus their pinned source libraries. ثبّت حزمة مهارات المونتاج أو افحصها داخل المشروع. Use for setup, not routine video editing."
 ---
 
-# Montag Skills
+# Musafir Studio
 
 The folder containing this file is the installer. The destination is the user's active project. Keep these paths separate, especially when invoked from a global skill store. No logo, account, color scheme, voice sample or visual identity is required.
 
@@ -12,4 +12,4 @@ The folder containing this file is the installer. The destination is the user's 
 3. Verify with `python "<installer>/scripts/install.py" --project "<project>" --check`. Match the offline flag if used. Report the path, counts, any preserved versions, source failures and concrete missing tools. A second run reuses successful items. Retry a failed download once if the network recovers. Never delete a conflicting installation to force a pass.
 4. After setup, load `creative-director` for an actual production request. If skill discovery needs a refresh, read the installed guide directly from the project's `.agents/skills` directory in the current session.
 
-The installer writes only to `.agents/skills` and `.montag/sources` plus a local ignore file. It never enables a server, publishes content or runs downloaded setup scripts. Keep runtime installation separate from skill discovery. Inspect each route's requirements when selected. In a silent job skip every audio step and confirm zero audio streams. Use only the current user's supplied brand assets when a brand is requested.
+The installer writes only to `.agents/skills` and `.musafir-studio/sources` plus a local ignore file. It never enables a server, publishes content or runs downloaded setup scripts. Keep runtime installation separate from skill discovery. Inspect each route's requirements when selected. In a silent job skip every audio step and confirm zero audio streams. Use only the current user's supplied brand assets when a brand is requested.

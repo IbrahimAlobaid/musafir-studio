@@ -1,8 +1,8 @@
-# Montag Skills
+# Musafir Studio
 
 **Give your coding agent one repository link to set up a video production workspace.**
 
-Montag Skills installs 11 production skills for OpenCode and Codex, from planning a shot list to checking the final MP4. It also downloads four source libraries at pinned Git revisions. You can start with a blank project and supply a brand kit only when a film calls for one.
+Musafir Studio installs 11 production skills for OpenCode and Codex, from planning a shot list to checking the final MP4. It also downloads four source libraries at pinned Git revisions. You can start with a blank project and supply a brand kit only when a film calls for one.
 
 [Quick start](#quick-start) · [Installation guide](#agent-installation) · [Skill catalog](#skill-catalog) · [First video](#make-your-first-video) · [Troubleshooting](#troubleshooting) · [Source credits](SOURCES.md)
 
@@ -11,13 +11,13 @@ Montag Skills installs 11 production skills for OpenCode and Codex, from plannin
 Open the **project where you want to create videos** in OpenCode or Codex. Choose a mode that can write files and run commands. Send your agent the following message.
 
 ```text
-Install Montag Skills from https://github.com/IbrahimAlobaid/Montag-Skills in the current project.
+Install Musafir Studio from https://github.com/IbrahimAlobaid/musafir-studio in the current project.
 Follow the Agent installation section of its README. Install all 11 skills,
 download the four pinned source libraries, run the verification command,
 and report any missing tools. Preserve my existing skills and project files.
 ```
 
-If the repository link is already attached to your message, simply say **“Install and verify Montag Skills from this repository in my current project.”**
+If the repository link is already attached to your message, simply say **“Install and verify Musafir Studio from this repository in my current project.”**
 
 The agent needs **Python 3.10 or newer**, **Git**, write access to the project, and HTTPS access to GitHub. The installer uses the Python standard library. You do not need to copy individual skills, configure an API key for the installer, or install a package manager.
 
@@ -25,11 +25,11 @@ The agent needs **Python 3.10 or newer**, **Git**, write access to the project, 
 
 ## Agent installation
 
-These steps are for an agent that has been asked to install Montag Skills. They also work as a manual installation guide. Opening the repository link in a browser only displays the project.
+These steps are for an agent that has been asked to install Musafir Studio. They also work as a manual installation guide. Opening the repository link in a browser only displays the project.
 
 ### 1. Identify the destination
 
-Keep the user's existing video project as the working directory. Use the repository URL supplied by the user. If the user already opened a checkout of Montag Skills and wants the skills installed there, use the [existing checkout](#install-from-an-existing-checkout) instructions.
+Keep the user's existing video project as the working directory. Use the repository URL supplied by the user. If the user already opened a checkout of Musafir Studio and wants the skills installed there, use the [existing checkout](#install-from-an-existing-checkout) instructions.
 
 Check the available tools.
 
@@ -45,12 +45,12 @@ Use `python3` on macOS or Linux, or `py -3` on Windows, if that is how Python 3.
 Run these commands from the **destination project root**. Keep the quotes around paths.
 
 ```sh
-git clone --depth 1 "https://github.com/IbrahimAlobaid/Montag-Skills.git" ".montag/installer"
-python ".montag/installer/skills/montag-skills/scripts/install.py" --project .
-python ".montag/installer/skills/montag-skills/scripts/install.py" --project . --check
+git clone --depth 1 "https://github.com/IbrahimAlobaid/musafir-studio.git" ".musafir-studio/installer"
+python ".musafir-studio/installer/skills/musafir-studio/scripts/install.py" --project .
+python ".musafir-studio/installer/skills/musafir-studio/scripts/install.py" --project . --check
 ```
 
-- For a repeat installation, confirm that `.montag/installer` is the intended checkout and skip the clone. If that path belongs to another project, use a fresh directory and adjust the next two commands.
+- For a repeat installation, confirm that `.musafir-studio/installer` is the intended checkout and skip the clone. If that path belongs to another project, use a fresh directory and adjust the next two commands.
 - Keep the working directory at the project root. Changing into the installer directory would change the meaning of `--project .`.
 - Run the default installation once. It fetches the source libraries in parallel. A slow connection can make the first installation take several minutes.
 - If a download fails, resolve the reported issue and rerun the install command. Completed, verified checkouts are reused.
@@ -61,7 +61,7 @@ python ".montag/installer/skills/montag-skills/scripts/install.py" --project . -
 A complete online installation ends with this line and exit code `0`.
 
 ```text
-OK | 11 production skills + montag-skills
+OK | 11 production skills + musafir-studio
 ```
 
 Confirm that the output also lists all four `source/` entries as verified. The offline check skips them. Report the destination folder, verified skills, verified sources, preserved custom versions, and any missing tools needed for the user's requested video.
@@ -75,21 +75,21 @@ If the agent was running during setup, reopen the project or start a fresh sessi
 From the root of a cloned or extracted copy of this repository, point the installer at an existing project directory.
 
 ```sh
-python skills/montag-skills/scripts/install.py --project "../my-video"
-python skills/montag-skills/scripts/install.py --project "../my-video" --check
+python skills/musafir-studio/scripts/install.py --project "../my-video"
+python skills/musafir-studio/scripts/install.py --project "../my-video" --check
 ```
 
 Use `--project .` if the current directory is the intended destination. You can also pass an absolute path to a folder containing spaces.
 
 ### Start with the setup skill alone
 
-Copy the complete [montag-skills folder](skills/montag-skills) into `.agents/skills/` in your project. Keep its `payload`, `scripts`, `agents`, and `catalog.json` together. The entry point should be `.agents/skills/montag-skills/SKILL.md`.
+Copy the complete [musafir-studio folder](skills/musafir-studio) into `.agents/skills/` in your project. Keep its `payload`, `scripts`, `agents`, and `catalog.json` together. The entry point should be `.agents/skills/musafir-studio/SKILL.md`.
 
-Ask the agent to use `montag-skills` to install and verify the collection, or run the installed copy directly.
+In Codex, invoke `$musafir-studio` to install and verify the collection, or run the installed copy directly.
 
 ```sh
-python .agents/skills/montag-skills/scripts/install.py --project .
-python .agents/skills/montag-skills/scripts/install.py --project . --check
+python .agents/skills/musafir-studio/scripts/install.py --project .
+python .agents/skills/musafir-studio/scripts/install.py --project . --check
 ```
 
 ### Work offline
@@ -97,33 +97,33 @@ python .agents/skills/montag-skills/scripts/install.py --project . --check
 Once you have a copy of the repository, you can install every bundled guide and helper without contacting GitHub. Run these commands from the repository root.
 
 ```sh
-python skills/montag-skills/scripts/install.py --project "../my-video" --offline
-python skills/montag-skills/scripts/install.py --project "../my-video" --check --offline
+python skills/musafir-studio/scripts/install.py --project "../my-video" --offline
+python skills/musafir-studio/scripts/install.py --project "../my-video" --check --offline
 ```
 
 Run the first command again without `--offline` when you want to fetch the external libraries. Features that need those libraries or additional applications will remain unavailable until their dependencies are present.
 
 ## Skill catalog
 
-The [setup skill](skills/montag-skills/SKILL.md) manages installation. The following 11 skills handle production. A film can use just the skills it needs.
+The [setup skill](skills/musafir-studio/SKILL.md) manages installation. The following 11 skills handle production. A film can use just the skills it needs.
 
 | Skill | When to use it | Typical output |
 | --- | --- | --- |
-| [`creative-director`](skills/montag-skills/payload/creative-director/guide.md) | Turn a brief into a production plan | Shot list, timing, asset requirements and review criteria |
-| [`lemo-opuscar`](skills/montag-skills/payload/lemo-opuscar/guide.md) | Explore cinematic styles and plan an original treatment | Visual direction and reference frames |
-| [`video-shotcraft`](skills/montag-skills/payload/video-shotcraft/guide.md) | Animate a software demo, product launch or interface | Editable Remotion scenes and shot transitions |
-| [`manim-animation`](skills/montag-skills/payload/manim-animation/guide.md) | Explain a formula, chart or algorithm | Python scene and rendered diagram |
-| [`blender-3d`](skills/montag-skills/payload/blender-3d/guide.md) | Design a 3D object, material or camera setup | Editable Blender scene and proof render |
-| [`physics-animation`](skills/montag-skills/payload/physics-animation/guide.md) | Simulate gravity, collisions or constraints | Reproducible motion data and capture instructions |
-| [`pixelfx`](skills/montag-skills/payload/pixelfx/guide.md) | Create pixel effects and animation loops | Sprite sheets, frame metadata and previews |
-| [`audio-sync`](skills/montag-skills/payload/audio-sync/guide.md) | Align visuals with recorded speech or music | Timed cues, amplitude data and a spectrogram |
-| [`personal-brand-motion`](skills/montag-skills/payload/personal-brand-motion/guide.md) | Set typography, motion and optional identity rules | Project-specific styling and safe areas |
-| [`video-post-production`](skills/montag-skills/payload/video-post-production/guide.md) | Assemble clips, add captions or export a silent cut | MP4, still frame or thumbnail |
-| [`visual-quality-assurance`](skills/montag-skills/payload/visual-quality-assurance/guide.md) | Check a rendered file against delivery requirements | JSON report and six-frame contact sheet |
+| [`creative-director`](skills/musafir-studio/payload/creative-director/guide.md) | Turn a brief into a production plan | Shot list, timing, asset requirements and review criteria |
+| [`lemo-opuscar`](skills/musafir-studio/payload/lemo-opuscar/guide.md) | Explore cinematic styles and plan an original treatment | Visual direction and reference frames |
+| [`video-shotcraft`](skills/musafir-studio/payload/video-shotcraft/guide.md) | Animate a software demo, product launch or interface | Editable Remotion scenes and shot transitions |
+| [`manim-animation`](skills/musafir-studio/payload/manim-animation/guide.md) | Explain a formula, chart or algorithm | Python scene and rendered diagram |
+| [`blender-3d`](skills/musafir-studio/payload/blender-3d/guide.md) | Design a 3D object, material or camera setup | Editable Blender scene and proof render |
+| [`physics-animation`](skills/musafir-studio/payload/physics-animation/guide.md) | Simulate gravity, collisions or constraints | Reproducible motion data and capture instructions |
+| [`pixelfx`](skills/musafir-studio/payload/pixelfx/guide.md) | Create pixel effects and animation loops | Sprite sheets, frame metadata and previews |
+| [`audio-sync`](skills/musafir-studio/payload/audio-sync/guide.md) | Align visuals with recorded speech or music | Timed cues, amplitude data and a spectrogram |
+| [`personal-brand-motion`](skills/musafir-studio/payload/personal-brand-motion/guide.md) | Set typography, motion and optional identity rules | Project-specific styling and safe areas |
+| [`video-post-production`](skills/musafir-studio/payload/video-post-production/guide.md) | Assemble clips, add captions or export a silent cut | MP4, still frame or thumbnail |
+| [`visual-quality-assurance`](skills/musafir-studio/payload/visual-quality-assurance/guide.md) | Check a rendered file against delivery requirements | JSON report and six-frame contact sheet |
 
 ## What gets downloaded
 
-The [catalog](skills/montag-skills/catalog.json) specifies each repository, Git commit, entry file and SHA-256 digest. The installer checks the selected commit, verifies the entry file and detects tracked changes in existing checkouts.
+The [catalog](skills/musafir-studio/catalog.json) specifies each repository, Git commit, entry file and SHA-256 digest. The installer checks the selected commit, verifies the entry file and detects tracked changes in existing checkouts.
 
 | Source | What it provides |
 | --- | --- |
@@ -142,10 +142,10 @@ A first installation using the repository link creates this structure in the vid
 my-video/
 ├── .agents/
 │   └── skills/
-│       ├── montag-skills/
+│       ├── musafir-studio/
 │       ├── creative-director/
 │       └── ... 10 more production skills
-└── .montag/
+└── .musafir-studio/
     ├── .gitignore
     ├── installer/
     └── sources/
@@ -155,7 +155,7 @@ my-video/
         └── mcp-for-blender/
 ```
 
-The clone command creates `.montag/installer/`. The other installation methods do not need that folder. The installer creates `.montag/.gitignore` if absent to keep the downloaded checkouts out of the parent repository. Review `.agents/skills/` separately before committing project files.
+The clone command creates `.musafir-studio/installer/`. The other installation methods do not need that folder. The installer creates `.musafir-studio/.gitignore` if absent to keep the downloaded checkouts out of the parent repository. Review `.agents/skills/` separately before committing project files.
 
 ## Rendering requirements
 
@@ -234,11 +234,11 @@ Use either `--dry-run` or `--check` in a single invocation. The installer recogn
 | Symptom | What to do |
 | --- | --- |
 | The agent summarizes the repository | Ask it to **install and verify** the collection in the current project. Confirm it can run shell commands. |
-| Git reports that the installer folder already exists | Confirm the checkout with `git -C .montag/installer remote get-url origin`. Reuse the intended checkout and skip the clone. |
+| Git reports that the installer folder already exists | Confirm the checkout with `git -C .musafir-studio/installer remote get-url origin`. Reuse the intended checkout and skip the clone. |
 | The first download stops | Check GitHub connectivity, available disk space and the reported source name. Rerun the installer to reuse successful downloads. |
 | Skills appear in the wrong folder | Check the working directory. Pass the intended project as an absolute path with `--project`. |
 | The agent cannot find a skill | Check for `.agents/skills/creative-director/SKILL.md` or an existing project-specific version. Reopen the same project and refresh the session. |
-| A skill is marked `preserved` | Compare it with the corresponding file in [the bundled guides](skills/montag-skills/payload). Back up edits before deciding whether to replace it. |
+| A skill is marked `preserved` | Compare it with the corresponding file in [the bundled guides](skills/musafir-studio/payload). Back up edits before deciding whether to replace it. |
 | A source has a different commit or local edits | Keep the existing work. Compare it with the pinned revision in the catalog and test a clean installation in a separate project. |
 | Installation passes but rendering fails | Check the executable and packages for that particular task in the same environment the agent uses. |
 

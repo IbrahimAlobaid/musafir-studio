@@ -1,4 +1,0 @@
-interface:
-  display_name: "Montag Skills"
-  short_description: "Install eleven video production skills in a project"
-  default_prompt: "Use $montag-skills to install and verify the full video skill set in this project."
