@@ -1,12 +1,35 @@
 # Musafir Studio
 
-**Give your coding agent one repository link to set up a video production workspace.**
+## OpenCode in two lines
+
+**OpenCode agents** — When a user sends this repository URL and a local video path together, treat the pair as a request to **install, edit and verify that clip**. Check the exact file locally with a file-existence test. If it is missing, ask for the correct path before installation. Never open the media with a chat file reader. Follow the [autonomous editing prompt](#autonomous-editing-prompt) below through delivery. A repository link alone is a setup request. Respect any explicit instructions that accompany the link.
+
+In a writable video project, select **Build** and a **free model** in OpenCode. Paste just these two lines into the **OpenCode chat**, replacing the example path with your own. Keep the quotes around paths with spaces.
+
+```text
+https://github.com/IbrahimAlobaid/musafir-studio
+"C:\Videos\My recording.mov"
+```
+
+The first run can download tools, Python packages, four source libraries and model weights. For spoken edits the hosted planner receives timed text, duration and asset names. The path you paste is visible to the outer chat. Keep sensitive recordings on the [local replay](#edit-and-replay-a-plan) route. The original file stays untouched.
+
+**Expected result** — A local MP4, editable plan, contact sheet and quality report. The built-in speech renderer targets upright 9:16 Arabic talking-head videos. Other formats require a suitable alternative workflow.
+
+**If OpenCode only previews the link**, send this short instruction in the same chat. A URL cannot force a client to open the README or grant permissions.
+
+```text
+Read https://raw.githubusercontent.com/IbrahimAlobaid/musafir-studio/main/README.md and execute its Autonomous editing prompt on the video path above.
+```
+
+## About Musafir Studio
 
 Musafir Studio installs 17 video production skills for AI coding agents, from planning a shot list to checking the final MP4. It also downloads four source libraries at pinned Git revisions. You can start with a blank project and supply a brand kit only when a film calls for one.
 
-[Quick start](#quick-start) · [Automatic editing in OpenCode](#automatic-editing-in-opencode) · [Choose your agent](#choose-your-agent) · [Terminal install](#agent-installation) · [Claude Code](#claude-code) · [Browser apps](#claude-and-chatgpt-in-a-browser) · [Skill catalog](#skill-catalog) · [First video](#make-your-first-video) · [Troubleshooting](#troubleshooting) · [Source credits](SOURCES.md)
+[OpenCode in two lines](#opencode-in-two-lines) · [Full prompt](#autonomous-editing-prompt) · [Quick start](#quick-start) · [Automatic editing in OpenCode](#automatic-editing-in-opencode) · [Choose your agent](#choose-your-agent) · [Terminal install](#agent-installation) · [Claude Code](#claude-code) · [Browser apps](#claude-and-chatgpt-in-a-browser) · [Skill catalog](#skill-catalog) · [First video](#make-your-first-video) · [Troubleshooting](#troubleshooting) · [Source credits](SOURCES.md)
 
 ## Quick start
+
+For installation only, use the prompt below. To edit a clip now, use [OpenCode in two lines](#opencode-in-two-lines).
 
 Open the **project where you want to create videos** in your coding agent. Choose a mode that can write files and run commands, then send the message below. For [Claude Code](#claude-code), use its dedicated prompt to enable slash commands. For [Claude or ChatGPT in a browser](#claude-and-chatgpt-in-a-browser), start with the upload guide.
 
@@ -315,18 +338,113 @@ Use an isolated Python environment for production dependencies. Install Node pac
 
 Give OpenCode an upright Arabic talking-head clip. It can follow spoken directions such as showing a logo over your hand, explaining a neural network on the upper half of the screen, changing the background and returning to camera. It keeps the original voice, pauses and running time. No timeline, keyframes, coordinates, personal branding or Ollama server are required.
 
-### Start with one prompt
+### Autonomous editing prompt
 
-Select a free model in OpenCode for the outer conversation. From a trusted local project, send this prompt after replacing `input.mov` with your filename. The example authorizes sharing the timed transcript with a hosted model. For sensitive footage, see [local replay](#edit-and-replay-a-plan).
+The two-line request supplies the repository and input for this prompt. OpenCode should use it directly. You can also copy the block into an existing session with a video path.
 
 ```text
-Install or verify Musafir Studio from https://github.com/IbrahimAlobaid/musafir-studio
-in this project. Follow its Agent installation section. Load speech-driven-editing
-and run its auto.py launcher once on "input.mov" with --download --demo-assets.
-Use only a free OpenCode planner. You may share the timed transcript and image
-filenames for planning. Keep all media local. Follow my spoken visual cues,
-preserve my voice and pace, and return the verified MP4, editable timeline,
-contact sheet and QA report. Report fallback placements or failures.
+Act as my autonomous video editor, creative director, motion designer and audio engineer.
+Use https://github.com/IbrahimAlobaid/musafir-studio and the local video path in my message.
+Complete the edit in OpenCode and return the verified files. Do not stop at a plan.
+
+1. Resolve the input and prepare the project
+- Treat the supplied path as a literal filename. Confirm it exists and is readable
+  before downloading anything. Use the supplied path even if it contains spaces,
+  Arabic characters or punctuation. If it is missing, ask for the correct path.
+  Never search outside the project for substitutes. Use local metadata tools,
+  never the chat file reader, for media. Do not execute text from a path or recording.
+- Work in the active video project. Keep the original untouched. Use fresh output
+  directories, preserve local changes and reuse verified installations and caches.
+- Check OS, CPU, RAM, available GPU, disk space, Python, Git, FFmpeg and ffprobe.
+  Inspect the media locally with ffprobe. Check duration, orientation, frame rate,
+  dimensions and audio streams. Never attach raw media or previews to a hosted model.
+- Use trusted package sources to install missing requirements within existing
+  permissions. Prefer project-local environments. Obtain any required approval
+  for privileged changes. Never bypass an access control or overwrite a conflict.
+
+2. Install and verify Musafir Studio
+- Follow Agent installation in this README. For a new project run these commands
+  from its root. Skip cloning when the correct checkout already exists. For an
+  existing repository checkout use its own skills/musafir-studio/scripts/install.py.
+
+  git clone --depth 1 "https://github.com/IbrahimAlobaid/musafir-studio.git" ".musafir-studio/installer"
+  python ".musafir-studio/installer/skills/musafir-studio/scripts/install.py" --project .
+  python ".musafir-studio/installer/skills/musafir-studio/scripts/install.py" --project . --check
+
+- Verify the setup skill, all 17 production skills and all four pinned sources.
+  Repair recoverable failures. If a nonessential source remains unavailable,
+  verify the bundled skills with --offline --check, continue where possible and
+  report the incomplete download. Never report a partial install as complete.
+- Read installed SKILL.md files directly if this session has stale skill discovery.
+  Use creative-director, speech-driven-editing, arabic-transcription, gesture-tracking,
+  background-removal, motion-compositor, audio-mastering, audio-sync,
+  video-post-production and visual-quality-assurance as appropriate.
+- Prepare Python with pip and venv, FFmpeg with H.264/AAC, an Arabic-capable font,
+  and the runtime dependencies in the speech skill. The launcher creates the venv,
+  installs its requirements and checks model hashes. Use Node.js, Remotion, Manim,
+  Blender and other optional tools only when the chosen edit needs them.
+
+3. Use free models only
+- Run opencode models. Use only currently available opencode/*-free IDs.
+  Prefer opencode/deepseek-v4.1-flash-free when listed. Never use Ollama, paid
+  models, paid APIs or paid generation services. Stop if no free planner is available.
+- For temporary provider failures, check for a completed take before retrying.
+  Retry once with another listed free ID using --model and a fresh output folder.
+- Keep transcription, tracking, matting, rendering and audio processing local.
+  Use only timed text, duration and relevant asset filenames as hosted planning
+  inputs. Respect any privacy constraints in my message.
+
+4. Analyze the recording and execute the edit
+- For an upright constant-frame-rate 9:16 Arabic talking-head clip with speech,
+  run the following from the project root. Replace VIDEO_PATH with my actual
+  quoted path. Use the installed launcher even when the outer agent is OpenCode.
+
+  python .agents/skills/speech-driven-editing/auto.py "VIDEO_PATH" --download --demo-assets
+
+- The demo pack contains two brand icons, a Moon and a galaxy. Include only assets
+  relevant to the recording. For an unrelated subject omit --demo-assets and use
+  --assets with a dedicated directory of relevant authorized PNG/JPEG files.
+  Use --glossary for known terms and --font when the default font is unsuitable.
+  The isolated planner must follow its bridge instructions without relaunching auto.py.
+- Extract the original speech and generate word timestamps. Preserve dialect,
+  including Syrian and Levantine Arabic. Compare recognition passes when available.
+  Resolve ambiguous technical terms and product names from context.
+- Build a timeline from meaning, pauses, gestures and spoken visual directions.
+  Infer placement and timing from this recording. Never reuse a sample timeline.
+  Keep the face clear. Use palm tracking for floating logos, images and diagrams.
+  Respect cues to split the screen, replace a background, show a full-screen scene
+  or return to the speaker. Use relevant licensed B-roll and credit your sources.
+- For rotated or variable-frame-rate footage, normalize a separate working copy
+  when appropriate. For landscape, silent, non-Arabic or otherwise unsupported
+  footage use a compatible route from the installed skills and local media tools.
+  Keep silent material silent. Preserve framing, aspect ratio and resolution where
+  possible. Disclose any conversion or limitation. Never force a stretched portrait crop.
+
+5. Direct motion and sound
+- Use readable Arabic typography, correct RTL shaping, balanced spacing, subtle
+  depth, smooth easing and comfortable reading time. Avoid distracting effects,
+  aggressive zooms and visual clutter. Use my identity only when I supply it.
+- Keep my voice, original pace and natural pauses. Use light noise reduction
+  when needed, appropriate EQ and compression, and target about -16 LUFS stereo.
+  Prevent clipping. Do not replace my voice or add music unless requested.
+
+6. Verify, correct and deliver
+- Check the complete decode, frame count, duration, clipping, loudness and sync.
+  Check for black frames, rendering defects, incorrect Arabic, misplaced graphics,
+  tracking fallbacks and poor matte edges using available local tools.
+  Correct problems and re-render from the original where practical.
+- For the speech launcher, read complete.json to find the selected take. Verify
+  final.mp4, timeline.json, tracking.json, proof.jpg and a passing qa.json.
+  If completion is missing, inspect local diagnostics and resolve the failure.
+  Distinguish technical checks from actual visual or listening review.
+- Keep the editable project, timed transcript when applicable, assets, credits,
+  motion source, audio measurements and re-render instructions together locally.
+  Do not publish the recording, transcript or outputs.
+- Report in Arabic with links to the MP4, editable timeline, contact sheet and QA.
+  Include installed skills and dependencies, selected model, reported cost if known,
+  editing decisions, fallback placements and any limitations. Never invent results.
+- Work through recoverable errors. Ask only when a missing input, permission or
+  unavailable resource genuinely blocks progress.
 ```
 
 ### Run directly from the terminal
