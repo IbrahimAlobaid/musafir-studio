@@ -14,3 +14,18 @@ Review repository-specific notices before reusing assets or redistributing code.
 Optional applications and packages have their own terms. See [Remotion](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md), [Blender](https://www.blender.org/), [Manim Community](https://github.com/ManimCommunity/manim), [FFmpeg](https://ffmpeg.org/), [librosa](https://github.com/librosa/librosa) and [React Three Rapier](https://github.com/pmndrs/react-three-rapier).
 
 The skill guides are self-contained project instructions. Any credit required for a finished video depends on the actual tools, media and fonts used in that project.
+
+## Speech editing resources
+
+The [resource manifest](skills/musafir-studio/payload/speech-driven-editing/resources.py) contains the exact download URLs and SHA-256 checksums. The repository contains the editing code and guides. Weights and demo stills are retrieved separately when requested.
+
+| Use | Source |
+| --- | --- |
+| Speech recognition | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and [Systran faster-whisper-small](https://huggingface.co/Systran/faster-whisper-small/tree/536b0662742c02347bc0e980a01041f333bce120) |
+| Palm tracking and face detection | [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/python) and [OpenCV](https://github.com/opencv/opencv) |
+| Foreground extraction | [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting) MobileNetV3 fp32 [model release](https://github.com/PeterL1n/RobustVideoMatting/releases/tag/v1.0.0) and [ONNX Runtime](https://github.com/microsoft/onnxruntime) |
+| Demo brand icons | [Lobe Icons static PNG 2.13.0](https://www.npmjs.com/package/@lobehub/icons-static-png/v/2.13.0), OpenAI and Claude marks |
+| Demo Moon | [NASA Goddard Scientific Visualization Studio, Moon Phase and Libration, 2025](https://svs.gsfc.nasa.gov/5415/), visualization by Ernie Wright |
+| Demo galaxy | [NASA/JPL-Caltech, The Infrared Face of the Andromeda Galaxy, PIA26276](https://images.nasa.gov/details/PIA26276) |
+
+Before distributing a film or a runtime package, review the relevant model, library, font and asset licenses. Check the [RVM license](https://github.com/PeterL1n/RobustVideoMatting/blob/master/LICENSE), [NASA media guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/) and the applicable trademark guidelines. Use authorized artwork and give credit for the assets actually used.

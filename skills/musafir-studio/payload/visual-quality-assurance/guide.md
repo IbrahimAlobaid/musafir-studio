@@ -5,6 +5,8 @@ description: "Check video streams, decode errors, contact sheets, timing and leg
 
 # Visual Quality Assurance
 
+For speech edits, verify complete.json, the selected take’s qa.json, tracking.json and proof.jpg. Flag fallback placements, check gesture timing, Arabic shaping and matte edges, and distinguish automatic checks from playback review.
+
 Use the adjacent `qa.py` with Python, FFmpeg and ffprobe. Example from a job:
 
 ```sh

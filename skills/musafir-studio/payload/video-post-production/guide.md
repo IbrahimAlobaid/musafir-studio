@@ -5,6 +5,8 @@ description: "Assemble clips, transcode, subtitle, normalize and export video wi
 
 # Video Post Production
 
+For an automated OpenCode portrait job, use `speech-driven-editing` and its `motion-compositor` with `background-removal` when needed. Use the verified take directly to avoid a second encode.
+
 Use FFmpeg and ffprobe. Inspect streams, duration, rotation, dimensions, frame rate and color before editing. Choose a new destination. Use the adjacent `post.py --help` for available options. Example from a job with two clips:
 
 ```sh

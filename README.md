@@ -2,9 +2,9 @@
 
 **Give your coding agent one repository link to set up a video production workspace.**
 
-Musafir Studio installs 11 video production skills for AI coding agents, from planning a shot list to checking the final MP4. It also downloads four source libraries at pinned Git revisions. You can start with a blank project and supply a brand kit only when a film calls for one.
+Musafir Studio installs 17 video production skills for AI coding agents, from planning a shot list to checking the final MP4. It also downloads four source libraries at pinned Git revisions. You can start with a blank project and supply a brand kit only when a film calls for one.
 
-[Quick start](#quick-start) · [Choose your agent](#choose-your-agent) · [Terminal install](#agent-installation) · [Claude Code](#claude-code) · [Browser apps](#claude-and-chatgpt-in-a-browser) · [Skill catalog](#skill-catalog) · [First video](#make-your-first-video) · [Troubleshooting](#troubleshooting) · [Source credits](SOURCES.md)
+[Quick start](#quick-start) · [Automatic editing in OpenCode](#automatic-editing-in-opencode) · [Choose your agent](#choose-your-agent) · [Terminal install](#agent-installation) · [Claude Code](#claude-code) · [Browser apps](#claude-and-chatgpt-in-a-browser) · [Skill catalog](#skill-catalog) · [First video](#make-your-first-video) · [Troubleshooting](#troubleshooting) · [Source credits](SOURCES.md)
 
 ## Quick start
 
@@ -12,7 +12,7 @@ Open the **project where you want to create videos** in your coding agent. Choos
 
 ```text
 Install Musafir Studio from https://github.com/IbrahimAlobaid/musafir-studio in the current project.
-Follow the Agent installation section of its README. Install all 11 skills,
+Follow the Agent installation section of its README. Install all 17 skills,
 download the four pinned source libraries, run the verification command,
 and report any missing tools. Follow the "Choose your agent" section for
 this app. Preserve my existing skills and project files.
@@ -22,7 +22,7 @@ If the repository link is already attached to your message, simply say **“Inst
 
 The agent needs **Python 3.10 or newer**, **Git**, write access to the project, and HTTPS access to GitHub. The installer uses the Python standard library. You do not need to copy individual skills, configure an API key for the installer, or install a package manager.
 
-> **What gets installed?** The default command installs the setup skill, 11 production skills, their bundled helpers, and four source libraries. Rendering applications and third-party runtime packages are separate. See [Rendering requirements](#rendering-requirements) before starting a production job.
+> **What gets installed?** The default command installs the setup skill, 17 production skills, their bundled helpers, and four source libraries. Rendering applications and third-party runtime packages are separate. See [Rendering requirements](#rendering-requirements) before starting a production job.
 
 ## Choose your agent
 
@@ -53,8 +53,8 @@ If you selected a model such as Claude 3 inside another editor, follow that edit
 ```text
 Install Musafir Studio from https://github.com/IbrahimAlobaid/musafir-studio
 in this project using the three commands in README > Agent installation.
-Verify the 11 production skills and all four sources. Then make the setup
-skill and the 11 skills named in catalog.json available to Claude Code.
+Verify the 17 production skills and all four sources. Then make the setup
+skill and the 17 skills named in catalog.json available to Claude Code.
 Copy only their complete, verified folders from .agents/skills/ into
 .claude/skills/ in this project. Skip existing destinations, report conflicts,
 and leave unrelated skills and global settings untouched.
@@ -78,7 +78,7 @@ python ".claude/skills/musafir-studio/scripts/install.py" --project .
 python ".claude/skills/musafir-studio/scripts/install.py" --project . --check
 ```
 
-The first command places `musafir-studio` in `.claude/skills/` and may create `skills-lock.json`. The Python installer adds the 11 production skills to `.agents/skills/` and fetches the four sources. To expose the production skills as slash commands, copy those 11 folders into `.claude/skills/` using the method below. Skip this alternative if you already installed the collection.
+The first command places `musafir-studio` in `.claude/skills/` and may create `skills-lock.json`. The Python installer adds the 17 production skills to `.agents/skills/` and fetches the four sources. To expose the production skills as slash commands, copy those 17 folders into `.claude/skills/` using the method below. Skip this alternative if you already installed the collection.
 
 </details>
 
@@ -88,7 +88,7 @@ Use this method when your agent requires a different project directory. The dest
 
 1. Complete the [standard installation](#agent-installation) and check its output. Resolve any reported conflicts first.
 2. Create the project skill directory listed in the table. In your file manager, show hidden folders if necessary.
-3. From `.agents/skills/`, copy only `musafir-studio/` and the [11 production skill folders](#skill-catalog) that the installer verified. Keep each folder intact, including its scripts and supporting files. Skip existing names and compare them before making changes.
+3. From `.agents/skills/`, copy only `musafir-studio/` and the [17 production skill folders](#skill-catalog) that the installer verified. Keep each folder intact, including its scripts and supporting files. Skip existing names and compare them before making changes.
 4. Check the layout. For Cline, for example, the file should be `.cline/skills/creative-director/SKILL.md`. Keep the shared libraries in `.musafir-studio/sources/`.
 5. Restart the agent in that project. After an update, compare any separate copies again. The installer's `--check` checks the first matching installation of each skill, so it cannot confirm that a second copy is current.
 
@@ -135,7 +135,7 @@ npx skills@1.11.0 add IbrahimAlobaid/musafir-studio --skill musafir-studio
 Select your agent and project scope when prompted. This installs the setup skill alone. Check the installation path in the output, reopen the agent, and send this request.
 
 ```text
-Use the installed musafir-studio skill to install the 11 production skills
+Use the installed musafir-studio skill to install the 17 production skills
 and four source libraries in this project. Run the verification step.
 Tell me which project folder this agent uses for skill discovery.
 ```
@@ -192,12 +192,12 @@ python ".musafir-studio/installer/skills/musafir-studio/scripts/install.py" --pr
 A complete online installation ends with this line and exit code `0`.
 
 ```text
-OK | 11 production skills + musafir-studio
+OK | 17 production skills + musafir-studio
 ```
 
 Confirm that the output also lists all four `source/` entries as verified. The offline check skips them. Report the destination folder, verified skills, verified sources, preserved custom versions, and any missing tools needed for the user's requested video.
 
-If the agent was running during setup, reopen the project or start a fresh session to refresh skill discovery. The first skill to use for a new film is **`creative-director`**.
+If the agent was running during setup, reopen the project or start a fresh session to refresh skill discovery. Start a new film with **`creative-director`**, or go directly to [automatic editing in OpenCode](#automatic-editing-in-opencode) for a spoken portrait clip.
 
 ## Other installation methods
 
@@ -238,7 +238,7 @@ Run the first command again without `--offline` when you want to fetch the exter
 
 ## Skill catalog
 
-The [setup skill](skills/musafir-studio/SKILL.md) manages installation. The following 11 skills handle production. A film can use just the skills it needs.
+The [setup skill](skills/musafir-studio/SKILL.md) manages installation. The following 17 skills handle production. A film can use just the skills it needs.
 
 | Skill | When to use it | Typical output |
 | --- | --- | --- |
@@ -253,6 +253,12 @@ The [setup skill](skills/musafir-studio/SKILL.md) manages installation. The foll
 | [`personal-brand-motion`](skills/musafir-studio/payload/personal-brand-motion/guide.md) | Set typography, motion and optional identity rules | Project-specific styling and safe areas |
 | [`video-post-production`](skills/musafir-studio/payload/video-post-production/guide.md) | Assemble clips, add captions or export a silent cut | MP4, still frame or thumbnail |
 | [`visual-quality-assurance`](skills/musafir-studio/payload/visual-quality-assurance/guide.md) | Check a rendered file against delivery requirements | JSON report and six-frame contact sheet |
+| [`speech-driven-editing`](skills/musafir-studio/payload/speech-driven-editing/guide.md) | Direct a spoken portrait edit using free OpenCode models | Editable scene plan and verified take |
+| [`arabic-transcription`](skills/musafir-studio/payload/arabic-transcription/guide.md) | Extract speech with word timing and optional terminology hints | Timed text and word confidence |
+| [`gesture-tracking`](skills/musafir-studio/payload/gesture-tracking/guide.md) | Place graphics over a raised palm | Smoothed anchors and fallback flags |
+| [`background-removal`](skills/musafir-studio/payload/background-removal/guide.md) | Replace the wall while retaining the speaker | Foreground matte over an animated backdrop |
+| [`motion-compositor`](skills/musafir-studio/payload/motion-compositor/guide.md) | Animate explanatory overlays and split screens | Portrait H.264 picture and contact sheet |
+| [`audio-mastering`](skills/musafir-studio/payload/audio-mastering/guide.md) | Master the original voice and check synchronization | AAC soundtrack, final MP4 and QA report |
 
 ## What gets downloaded
 
@@ -277,7 +283,7 @@ my-video/
 │   └── skills/
 │       ├── musafir-studio/
 │       ├── creative-director/
-│       └── ... 10 more production skills
+│       └── ... 16 more production skills
 └── .musafir-studio/
     ├── .gitignore
     ├── installer/
@@ -304,6 +310,96 @@ The installation check verifies the skill collection and its source libraries. T
 | Web animation and pixel effects | Node.js and the packages required by the selected project | `node --version` and `npm --version` |
 
 Use an isolated Python environment for production dependencies. Install Node packages in the relevant job directory. Review the [source and licensing notes](SOURCES.md) before redistributing assets or using third-party templates in a commercial project.
+
+## Automatic editing in OpenCode
+
+Give OpenCode an upright Arabic talking-head clip. It can follow spoken directions such as showing a logo over your hand, explaining a neural network on the upper half of the screen, changing the background and returning to camera. It keeps the original voice, pauses and running time. No timeline, keyframes, coordinates, personal branding or Ollama server are required.
+
+### Start with one prompt
+
+Select a free model in OpenCode for the outer conversation. From a trusted local project, send this prompt after replacing `input.mov` with your filename. The example authorizes sharing the timed transcript with a hosted model. For sensitive footage, see [local replay](#edit-and-replay-a-plan).
+
+```text
+Install or verify Musafir Studio from https://github.com/IbrahimAlobaid/musafir-studio
+in this project. Follow its Agent installation section. Load speech-driven-editing
+and run its auto.py launcher once on "input.mov" with --download --demo-assets.
+Use only a free OpenCode planner. You may share the timed transcript and image
+filenames for planning. Keep all media local. Follow my spoken visual cues,
+preserve my voice and pace, and return the verified MP4, editable timeline,
+contact sheet and QA report. Report fallback placements or failures.
+```
+
+### Run directly from the terminal
+
+After [installation](#agent-installation), this single command starts a dedicated OpenCode session. The four external source libraries are optional for this workflow, so an `--offline` skill installation also works.
+
+```sh
+python .agents/skills/speech-driven-editing/auto.py "input.mov" --download --demo-assets
+```
+
+- **Host** — Use Python 3.11 or 3.12 with venv and pip, Git, FFmpeg with libx264 and AAC, ffprobe, and the [OpenCode CLI](https://opencode.ai/docs/cli/). Check `opencode --version` and `opencode models`. This workflow was exercised with OpenCode v2.5.1 on Windows. It needs `run --standalone`, JSON events and the [permissions](https://opencode.ai/docs/permissions/) used by that release. Use `--font "path/to/arabic.ttf"` if the default fonts are missing or unsuitable.
+- **Input** — Start with a short, upright 9:16 recording with a spoken audio track, aligned streams and a constant 10–120 fps. Normalize rotated phone recordings or variable frame rates before editing. Output is 720 × 1280 H.264 with 48 kHz stereo AAC. This route keeps every frame. Use the separate silent route for a silent brief.
+- **First run** — Python creates `.musafir-studio/venv` and installs the [runtime dependencies](skills/musafir-studio/payload/speech-driven-editing/requirements.txt). `--download` permits retrieving missing [checksum-verified resources](skills/musafir-studio/payload/speech-driven-editing/resources.py) including approximately 500 MB of model data. Python packages require additional space. The installer’s `--offline` switch only governs skill installation.
+- **Planning** — The launcher selects a currently listed `opencode/*-free` ID. To choose one, pass `--model` with the exact ID from your installation. A missing free model stops the job. There is no automatic switch to a paid model. Availability, quotas and service terms can change.
+- **Assets** — `--demo-assets` uses four verified files for the OpenAI and Claude marks, a Moon image and an Andromeda image, plus a terminology hint. Use a separate asset directory for your own licensed PNG/JPEG files. Omit `--demo-assets` for your own kit. The planner uses descriptive filenames to choose stills. Keep unrelated files out of that directory. See [credits and usage notes](SOURCES.md#speech-editing-resources).
+
+For project assets and optional terminology, run the following command.
+
+```sh
+python .agents/skills/speech-driven-editing/auto.py "talk.mp4" --download --assets "my-stills" --glossary "product name, technical term" --out "jobs/first-cut"
+```
+
+### How the six skills work together
+
+1. `speech-driven-editing` starts a separate OpenCode workspace. The model loads the skill, runs `python bridge.py listen`, writes `plan.json` and runs `python bridge.py render`. The bridge validates the plan before rendering. A bad timeline can be corrected once in the session.
+2. `arabic-transcription` extracts mono speech with FFmpeg and timestamps words using local faster-whisper. A glossary adds a second pass. Both readings are available to the planner for resolving ambiguous words. Dialect and product names can be misheard. Check spelling in the plan.
+3. `gesture-tracking` samples the hands, estimates the face region and smooths the overlay position. Check `fallback` entries when no reliable hand appears.
+4. `background-removal` uses local recurrent matting when the plan requests a cutout. Check hair, hands and fast movements against the replacement background.
+5. `motion-compositor` renders titles, floating images, illustrated metrics, split screens and animated plates. The network and distribution charts illustrate concepts. They do not measure your dataset.
+6. `audio-mastering` filters and compresses the source audio and performs two-pass loudness normalization toward −16 LUFS. Technical checks include decoding, frame count, duration, peaks and source-to-export audio alignment at three sample windows. Silent windows can be inconclusive.
+
+**Privacy.** The hosted planner receives timed speech, duration and the filenames in the asset inventory as part of its OpenCode context. The bridge keeps audio, video, frames and tracking data on your machine. A scoped worktree and tool rules limit the session. Review any global plugins, provider settings and session retention before processing confidential material. Job directories contain personal data and have a local Git ignore file. Keep input footage and asset folders out of public commits as well.
+
+### Find the result
+
+By default each job gets a fresh `jobs/edit-YYYYMMDD-HHMMSS/` directory. An explicit `--out` must also point to a new directory.
+
+| File | What to check |
+| --- | --- |
+| `session.json` | OpenCode session ID, selected model, reported cost and tool actions for a hosted run |
+| `words.json`, `transcript.txt`, `cues.json` | Recognition passes, glossary transcript when available and planner input |
+| `control/plan.json` | Editable scene decisions for replay |
+| `complete.json` | Name of the take that passed technical checks |
+| `take-01/final.mp4` | Finished video when the first take passed |
+| `take-01/timeline.json`, `take-01/tracking.json` | Rendered plan and actual anchor choices |
+| `take-01/proof.jpg`, `take-01/qa.json` | Sampled frames and technical measurements |
+
+If OpenCode loses its connection after rendering, the launcher reports a warning and checks the completed take locally. If `complete.json` is absent, inspect `diagnostics.txt` if present, the OpenCode session and any partial take. Check available free models, installed encoders and model hashes. Retry with a fresh output folder. Review the selected take at normal speed before publication. The automatic report leaves visual review pending.
+
+### Edit and replay a plan
+
+Copy the selected take's `timeline.json` to `plan.json` and edit it, or supply your own plan. Use 1–100 ordered, non-overlapping scenes. Times are seconds from the beginning, each scene lasts at least 0.65 seconds, and gaps show the original recording. A minimal example for a video at least six seconds long follows.
+
+```json
+{
+  "scenes": [
+    { "kind": "title", "start": 0.2, "end": 2.5, "text": "A short example" },
+    { "kind": "statistics", "start": 3, "end": 6 }
+  ]
+}
+```
+
+`title`, `label` and `icon` require `text` up to 22 characters. `image`, `icon`, `moon` and `galaxy` require an `asset` filename in the selected directory. The remaining effects are `statistics`, `network` and `cutout`. Coordinates and executable commands are rejected.
+
+```sh
+python .agents/skills/speech-driven-editing/auto.py "input.mov" --plan "plan.json" --assets "assets" --out "jobs/revision-02"
+```
+
+Replay processes the source again locally and skips OpenCode. To work disconnected, preinstall the dependencies and populate the model cache first. `--models DIR` selects a different cache. `--current-python` skips venv creation and pip when your interpreter already has the required packages.
+
+### Upgrade an existing project
+
+Use a current checkout in a separate folder. Run its installer against your project with `--dry-run`, then install and verify. The installer adds missing skills and preserves differing copies with exit code 2. Back up and compare those folders before updating them. Keep the six speech skills together under `.agents/skills/` so their Python modules can import each other. Run `--check` from the new checkout after resolving differences.
 
 ## Make your first video
 
@@ -371,7 +467,7 @@ Use either `--dry-run` or `--check` in a single invocation. The installer recogn
 | The first download stops | Check GitHub connectivity, available disk space and the reported source name. Rerun the installer to reuse successful downloads. |
 | Skills appear in the wrong folder | Check the working directory. Pass the intended project as an absolute path with `--project`. |
 | The agent cannot find a skill | Check [your agent's project folder](#choose-your-agent), reopen the project and run the [discovery check](#check-skill-discovery). |
-| Only `musafir-studio` appears after an import | Run the setup skill's Python installer to unpack the 11 guides. For [Claude Code](#claude-code), also copy the verified production folders into `.claude/skills/`. |
+| Only `musafir-studio` appears after an import | Run the setup skill's Python installer to unpack the 17 guides. For [Claude Code](#claude-code), also copy the verified production folders into `.claude/skills/`. |
 | A skill is marked `preserved` | Compare it with the corresponding file in [the bundled guides](skills/musafir-studio/payload). Back up edits before deciding whether to replace it. |
 | A source has a different commit or local edits | Keep the existing work. Compare it with the pinned revision in the catalog and test a clean installation in a separate project. |
 | Installation passes but rendering fails | Check the executable and packages for that particular task in the same environment the agent uses. |
@@ -384,6 +480,6 @@ From the repository root, run the local test suite.
 python -B -m unittest discover -s tests -v
 ```
 
-The [tests](tests/test_install.py) cover repeat installations, offline operation, preservation of local changes, line endings, conflicting paths, source verification and deterministic motion. The [CI workflow](.github/workflows/test.yml) runs the suite on Windows and Linux with Python 3.10 and 3.12.
+The [tests](tests/test_install.py) cover repeat installations, offline operation, preservation of local changes, line endings, conflicting paths, source verification and deterministic motion. The [speech tests](tests/test_speech.py) exercise free model selection, tool permissions, invalid timelines and download integrity without sending media to a provider. The [CI workflow](.github/workflows/test.yml) runs the suite on Windows and Linux with Python 3.10 and 3.12.
 
 For exact upstream revisions, license links and attribution requirements, see [SOURCES.md](SOURCES.md).

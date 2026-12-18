@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "skills": [
     "creative-director",
     "lemo-opuscar",
@@ -11,7 +11,13 @@
     "video-post-production",
     "visual-quality-assurance",
     "physics-animation",
-    "pixelfx"
+    "pixelfx",
+    "speech-driven-editing",
+    "arabic-transcription",
+    "gesture-tracking",
+    "background-removal",
+    "motion-compositor",
+    "audio-mastering"
   ],
   "sources": {
     "lemo-opuscar": {

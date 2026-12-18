@@ -24,8 +24,8 @@ def validate_catalog():
     for key in [*SKILLS, *SOURCES]:
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
             raise ValueError(f"Invalid name {key!r}")
-    if len(set(SKILLS)) != 11 or len(SKILLS) != 11:
-        raise ValueError("Expected eleven distinct skills")
+    if len(set(SKILLS)) != 17 or len(SKILLS) != 17:
+        raise ValueError("Expected seventeen distinct skills")
     for spec in SOURCES.values():
         if not (
             re.fullmatch(r"[\w.-]+/[\w.-]+", spec["repo"])
@@ -187,6 +187,21 @@ def add_skill(root, dest, name, mode):
             continue
         if candidate.resolve() == HERE and name == "musafir-studio":
             return "verified"
+        if (
+            name
+            in [
+                "speech-driven-editing",
+                "arabic-transcription",
+                "gesture-tracking",
+                "background-removal",
+                "motion-compositor",
+                "audio-mastering",
+            ]
+            and area != ".agents/skills"
+        ):
+            raise ValueError(
+                f"Keep all six speech skills together under .agents/skills. Preserved {candidate}"
+            )
         entry = candidate / "SKILL.md"
         if not entry.is_file():
             raise ValueError(f"Conflicting directory {candidate}, preserved")
@@ -293,7 +308,7 @@ def main():
     print(
         "Dry run complete."
         if args.dry_run
-        else "OK | 11 production skills + musafir-studio"
+        else "OK | 17 production skills + musafir-studio"
     )
     return 0
 

@@ -41,6 +41,15 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(result.returncode, code, result.stdout + result.stderr)
         return result.stdout
 
+    def test_speech_siblings(self):
+        self.cli("--offline")
+        misplaced = self.base / ".opencode/skills/audio-mastering"
+        misplaced.parent.mkdir(parents=True)
+        (self.skills / "audio-mastering").rename(misplaced)
+        for args in [("--offline",), ("--offline", "--check")]:
+            self.assertIn("Keep all six", self.cli(*args, code=1))
+        self.assertTrue((misplaced / "master.py").is_file())
+
     def test_preview_then_install(self):
         self.cli("--dry-run")
         self.assertEqual(list(self.base.iterdir()), [])
@@ -48,7 +57,7 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(
             {p.name for p in self.skills.iterdir()}, NAMES | {"musafir-studio"}
         )
-        self.assertEqual(len(list(self.base.rglob("SKILL.md"))), 12)
+        self.assertEqual(len(list(self.base.rglob("SKILL.md"))), 18)
         for name in NAMES:
             text = (self.skills / name / "SKILL.md").read_text(encoding="utf8")
             self.assertIn("name: " + name + "\n", text)
